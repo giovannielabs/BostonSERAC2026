@@ -1052,9 +1052,30 @@
                 padding: var(--space-md);
             }
         }
+    
+        /* ACCESSIBILITY (WCAG 2.2 AA): readable gold and grey text, focus, skip link, reduced motion */
+        .instructors, .section-split__content, .activity-card, .bg-cream, .bg-cream-dark, .on-light { --color-gold: #7a5a1e; }
+        .bg-dark, .bg-dark .section-split__content, .bg-dark .activity-card, .dining-interlude__content { --color-gold: #c4a265; }
+        .day-divider__theme, .closing__subtitle, .dining-interlude__desc, .dining-interlude__address,
+        .bg-dark .activity-card__meta, .bg-dark .panelist__affiliation, .footer__brand, .footer__info { color: rgba(248, 245, 240, 0.72); }
+        .hero__scroll { color: rgba(248, 245, 240, 0.8); }
+        .hero__scroll svg { opacity: 1; }
+        :focus-visible { outline: 3px solid #0061c2; outline-offset: 3px; box-shadow: 0 0 0 3px #ffffff; }
+        .skip-link { position: fixed; left: 12px; top: -80px; z-index: 2000; padding: 12px 18px; border-radius: 6px; background: #ffffff; color: #0c1a2e; font-weight: 600; }
+        .skip-link:focus { top: 12px; }
+        main:focus { outline: none; box-shadow: none; }
+        section[id], header[id] { scroll-margin-top: var(--nav-height); }
+        .back-to-top:not(.visible) { visibility: hidden; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+            .hero__bg, .section-hero__img { background-attachment: scroll; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
 
     <!-- ==========================================
          NAVIGATION
@@ -1072,6 +1093,7 @@
     <!-- ==========================================
          HERO
          ========================================== -->
+    <main id="main" tabindex="-1">
     <section class="hero" id="hero">
         <div class="hero__bg" role="img" aria-label="Boston skyline ao entardecer"></div>
         <div class="hero__overlay"></div>
@@ -1100,7 +1122,7 @@
     <!-- ==========================================
          ORGANIZERS
          ========================================== -->
-    <section style="background: var(--color-cream-dark); padding: var(--space-xl) var(--space-md); text-align: center;">
+    <section style="--color-gold: #7a5a1e; background: var(--color-cream-dark); padding: var(--space-xl) var(--space-md); text-align: center;">
         <span class="label reveal" style="color: var(--color-gold); letter-spacing: 0.2em;">Organizadores</span>
         <div class="separator separator--center reveal reveal-delay-1"></div>
         <div style="display: flex; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-md);">
@@ -1359,7 +1381,7 @@
     </section>
 
     <!-- TRANSITION: HBS → MIT MEDIA LAB -->
-    <div style="background: var(--color-cream-dark); padding: var(--space-lg) var(--space-md); text-align: center;">
+    <div style="--color-gold: #7a5a1e; background: var(--color-cream-dark); padding: var(--space-lg) var(--space-md); text-align: center;">
         <span class="label reveal" style="color: var(--color-text-secondary); letter-spacing: 0.2em;">Deslocamento Harvard → MIT</span>
         <div class="separator separator--center reveal reveal-delay-1" style="margin-top: var(--space-sm); background: var(--color-text-secondary);"></div>
     </div>
@@ -1576,10 +1598,12 @@
     <!-- ==========================================
          FOOTER
          ========================================== -->
+    </main>
+
     <footer class="footer">
         <p class="footer__brand">SERAC - Boston Experience 2026</p>
         <p class="footer__info">15 – 17 Abril 2026 · Cambridge &amp; Boston, Massachusetts</p>
-        <p class="footer__info" style="margin-top: 1rem; opacity: 0.6;">Built by <a href="https://www.linkedin.com/in/emile-giovannie-zounon/" target="_blank" rel="noopener" style="color: var(--color-gold); text-decoration: none; border-bottom: 1px solid rgba(196,162,101,0.3);">Emile Giovannie Zounon</a></p>
+        <p class="footer__info" style="margin-top: 1rem;">Built by <a href="https://www.linkedin.com/in/emile-giovannie-zounon/" target="_blank" rel="noopener" style="color: var(--color-gold); text-decoration: none; border-bottom: 1px solid rgba(196,162,101,0.3);">Emile Giovannie Zounon</a></p>
     </footer>
 
     <!-- ==========================================
@@ -1668,7 +1692,7 @@
             }
 
             backToTop.addEventListener('click', function() {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             });
 
             /* ── Throttled scroll handler ── */
